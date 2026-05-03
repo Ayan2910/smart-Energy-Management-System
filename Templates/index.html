@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy AI - Industry Edition</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+
+<!-- Particle Background -->
+<div id="particles-js"></div>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>⚡ Smart Energy AI</h1>
+        <span class="badge">Industry Edition</span>
+    </div>
+    <div class="nav-right">
+        <span class="user-greeting">👋 Welcome, {{ username }}</span>
+        <a href="/sustainability-dashboard" class="nav-link">📊 Sustainability</a>
+        <a href="/blockchain-trading" class="nav-link">⛓️ Energy Trading</a>
+        <a href="/digital-twin" class="nav-link">🏗️ Digital Twin</a>
+        <a href="/logout" class="nav-link logout">🚪 Logout</a>
+    </div>
+</nav>
+
+<!-- Live IoT Dashboard -->
+<div class="iot-dashboard">
+    <h3>🌐 Live IoT Monitoring</h3>
+    <div class="iot-grid">
+        <div class="iot-card">
+            <div class="iot-icon">🌡️</div>
+            <div class="iot-label">Temperature</div>
+            <div class="iot-value" id="temp-value">--°C</div>
+        </div>
+        <div class="iot-card">
+            <div class="iot-icon">💧</div>
+            <div class="iot-label">Humidity</div>
+            <div class="iot-value" id="humidity-value">--%</div>
+        </div>
+        <div class="iot-card">
+            <div class="iot-icon">⚡</div>
+            <div class="iot-label">Current Load</div>
+            <div class="iot-value" id="load-value">-- kW</div>
+        </div>
+        <div class="iot-card">
+            <div class="iot-icon">☀️</div>
+            <div class="iot-label">Solar Irradiance</div>
+            <div class="iot-value" id="solar-value">-- W/m²</div>
+        </div>
+        <div class="iot-card">
+            <div class="iot-icon">🌬️</div>
+            <div class="iot-label">Wind Speed</div>
+            <div class="iot-value" id="wind-value">-- m/s</div>
+        </div>
+        <div class="iot-card">
+            <div class="iot-icon">🔌</div>
+            <div class="iot-label">Grid Voltage</div>
+            <div class="iot-value" id="voltage-value">-- V</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container dashboard-container">
+
+    <h2>🎯 AI-Powered Energy Prediction System</h2>
+    <p class="subtitle">Advanced ML Analytics • IoT Integration • Blockchain Ready</p>
+
+    <!-- Energy Prediction Form -->
+    <form method="POST" action="/dashboard" id="predictionForm">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>🏢 Usage Type</label>
+                <select name="usage_type" id="usage_type" required onchange="updateForm()">
+                    <option value="">Select Category</option>
+                    <option value="home">🏠 Home / Residential</option>
+                    <option value="industry">🏭 Industry / Manufacturing</option>
+                    <option value="medical">🏥 Medical / Healthcare</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>📍 State / Region</label>
+                <select name="state" required>
+                    {% for state in ["Rajasthan","Gujarat","Delhi","Maharashtra","TamilNadu","Kerala","West Bengal","Karnataka","Telangana","Andhra Pradesh","Himachal Pradesh","Uttarakhand"] %}
+                    <option value="{{ state }}">{{ state }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>📅 Prediction Period</label>
+                <input type="month" name="period" required>
+            </div>
+
+            <div class="form-group">
+                <label>💰 Electricity Rate (₹/unit)</label>
+                <input type="number" step="0.1" name="unit_price" placeholder="e.g., 7.5" value="7">
+            </div>
+        </div>
+
+        <!-- Smart Features Toggle -->
+        <div class="smart-features">
+            <h3>🤖 Smart Features (AI-Enabled)</h3>
+            <div class="toggle-grid">
+                <label class="toggle-switch">
+                    <input type="checkbox" name="smart_mode" value="true" checked>
+                    <span class="slider"></span>
+                    <span class="toggle-label">IoT Smart Mode (20-30% savings)</span>
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="peak_hours" value="true">
+                    <span class="slider"></span>
+                    <span class="toggle-label">Peak Hour Operation</span>
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="ml_prediction" value="true" checked>
+                    <span class="slider"></span>
+                    <span class="toggle-label">ML-Based Forecasting</span>
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="anomaly_detection" value="true" checked>
+                    <span class="slider"></span>
+                    <span class="toggle-label">Anomaly Detection</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Dynamic Equipment Input (Home) -->
+        <div id="home-equipment" class="equipment-section" style="display:none;">
+            <h3>🏠 Home Appliances</h3>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <label>❄️ Air Conditioners <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="ac" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🌀 Fans <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="fan" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>💡 LED Lights <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="light" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>📺 Televisions</label>
+                    <input type="number" name="tv" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🧊 Refrigerators <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="refrigerator" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>👕 Washing Machines <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="washing_machine" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🚿 Geysers <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="geyser" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🌬️ Coolers <span class="iot-badge">IoT</span></label>
+                    <input type="number" name="cooler" min="0" value="0" class="equipment-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry Equipment -->
+        <div id="industry-equipment" class="equipment-section" style="display:none;">
+            <h3>🏭 Industry Type</h3>
+            <select name="industry_type" class="full-width">
+                <option value="energy_intensive">⚡ Energy Intensive (Steel, Cement)</option>
+                <option value="non_energy_intensive">🔧 Non-Energy Intensive (Textiles, Food)</option>
+                <option value="non_manufacturing">💼 Non-Manufacturing (IT, Services)</option>
+            </select>
+        </div>
+
+        <!-- Medical Equipment -->
+        <div id="medical-equipment" class="equipment-section" style="display:none;">
+            <h3>🏥 Medical Equipment</h3>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <label>🛏️ Hospital Beds <span class="critical-badge">24h</span></label>
+                    <input type="number" name="bed" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🚑 ICU Units <span class="critical-badge">Critical</span></label>
+                    <input type="number" name="icu" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🫁 Ventilators <span class="critical-badge">Critical</span></label>
+                    <input type="number" name="ventilator" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>📊 Patient Monitors <span class="critical-badge">Critical</span></label>
+                    <input type="number" name="patient_monitor" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🩻 X-Ray Machines</label>
+                    <input type="number" name="xray" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>🧲 CT/MRI Scanners</label>
+                    <input type="number" name="ct_mri" min="0" value="0" class="equipment-input">
+                </div>
+                <div class="equipment-item">
+                    <label>❄️ HVAC Systems <span class="critical-badge">Critical</span></label>
+                    <input type="number" name="ac" min="0" value="0" class="equipment-input">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="predict-btn">
+            🚀 Generate AI Prediction
+            <span class="btn-shimmer"></span>
+        </button>
+    </form>
+
+</div>
+
+<!-- Historical Data Section (Only show if user has history) -->
+{% if history and history|length > 0 %}
+<div class="history-section">
+    <div class="container">
+        <h3>📈 Your Energy History (Last 6 Predictions)</h3>
+        
+        <div class="history-chart-container">
+            <canvas id="historyChart"></canvas>
+        </div>
+        
+        <div class="history-table">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Energy (kWh)</th>
+                        <th>Carbon (kg CO₂)</th>
+                        <th>Sustainability Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.timestamp[:10] }}</td>
+                        <td>{{ item.energy }}</td>
+                        <td>{{ item.carbon }}</td>
+                        <td>
+                            <span class="score-badge">{{ item.sustainability_score }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// History Chart
+const historyData = {{ history | tojson }};
+if (historyData && historyData.length > 0) {
+    new Chart(document.getElementById('historyChart'), {
+        type: 'line',
+        data: {
+            labels: historyData.map(h => h.timestamp.substring(0, 10)),
+            datasets: [
+                {
+                    label: 'Energy Consumption (kWh)',
+                    data: historyData.map(h => h.energy),
+                    borderColor: '#00b4ff',
+                    backgroundColor: 'rgba(0, 180, 255, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Sustainability Score',
+                    data: historyData.map(h => h.sustainability_score),
+                    borderColor: '#20c997',
+                    backgroundColor: 'rgba(32, 201, 151, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        color: '#fff',
+                        font: {
+                            size: 14
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'Energy (kWh)',
+                        color: '#00b4ff'
+                    },
+                    ticks: {
+                        color: '#fff'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Sustainability Score',
+                        color: '#20c997'
+                    },
+                    ticks: {
+                        color: '#fff'
+                    },
+                    grid: {
+                        drawOnChartArea: false,
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#fff'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+}
+</script>
+{% endif %}
+
+<!-- Live ML Predictions Panel -->
+<div class="ml-panel">
+    <h3>🧠 Machine Learning Insights</h3>
+    <div id="ml-predictions">
+        <div class="ml-card">
+            <div class="ml-icon">📈</div>
+            <div class="ml-content">
+                <strong>Next Month Forecast</strong>
+                <div class="ml-value">Analyzing data...</div>
+            </div>
+        </div>
+        <div class="ml-card">
+            <div class="ml-icon">🎯</div>
+            <div class="ml-content">
+                <strong>Prediction Confidence</strong>
+                <div class="ml-value">--</div>
+            </div>
+        </div>
+        <div class="ml-card">
+            <div class="ml-icon">📊</div>
+            <div class="ml-content">
+                <strong>Consumption Trend</strong>
+                <div class="ml-value">--</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Chatbot -->
+<div id="chatbot" class="chatbot-enhanced">
+    <div class="chatbot-header">
+        <span>🤖 Smart Energy Assistant</span>
+        <button onclick="toggleChatbot()" class="chatbot-toggle">−</button>
+    </div>
+    <div class="chatbot-body" id="chatbot-body">
+        <div class="bot-message">
+            <strong>AI Assistant:</strong> Hi! I can help you with:
+            <ul>
+                <li>💡 Energy saving strategies</li>
+                <li>☀️ Solar potential analysis</li>
+                <li>🔌 IoT device optimization</li>
+                <li>⛓️ Blockchain energy trading</li>
+                <li>📊 Sustainability scores</li>
+            </ul>
+            What would you like to know?
+        </div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Ask anything about energy...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<!-- Quick Action Buttons -->
+<div class="quick-actions">
+    <button onclick="location.href='/sustainability-dashboard'" class="action-btn">
+        📊 View Sustainability Score
+    </button>
+    <button onclick="location.href='/blockchain-trading'" class="action-btn">
+        ⛓️ Energy Marketplace
+    </button>
+    <button onclick="location.href='/digital-twin'" class="action-btn">
+        🏗️ 3D Digital Twin
+    </button>
+</div>
+
+<!-- Scripts -->
+<script>
+// Particle.js Background
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 80 },
+        color: { value: '#00b4ff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.3 },
+        size: { value: 3 },
+        line_linked: {
+            enable: true,
+            color: '#00b4ff',
+            opacity: 0.2
+        },
+        move: { enable: true, speed: 2 }
+    }
+});
+
+// Dynamic Form Updates
+function updateForm() {
+    const type = document.getElementById('usage_type').value;
+    
+    document.getElementById('home-equipment').style.display = 'none';
+    document.getElementById('industry-equipment').style.display = 'none';
+    document.getElementById('medical-equipment').style.display = 'none';
+    
+    if (type === 'home') {
+        document.getElementById('home-equipment').style.display = 'block';
+    } else if (type === 'industry') {
+        document.getElementById('industry-equipment').style.display = 'block';
+    } else if (type === 'medical') {
+        document.getElementById('medical-equipment').style.display = 'block';
+    }
+}
+
+// Real-time IoT Data Updates
+function updateIoTData() {
+    fetch('/api/iot-data')
+        .then(res => res.json())
+        .then(data => {
+            const sensors = data.sensors;
+            document.getElementById('temp-value').textContent = sensors.temperature + '°C';
+            document.getElementById('humidity-value').textContent = sensors.humidity + '%';
+            document.getElementById('load-value').textContent = sensors.current_load + ' kW';
+            document.getElementById('solar-value').textContent = sensors.solar_irradiance + ' W/m²';
+            document.getElementById('wind-value').textContent = sensors.wind_speed + ' m/s';
+            document.getElementById('voltage-value').textContent = sensors.power_grid + ' V';
+        })
+        .catch(err => console.error('IoT data error:', err));
+}
+
+// Update IoT data every 3 seconds
+setInterval(updateIoTData, 3000);
+updateIoTData(); // Initial load
+
+// Enhanced Chatbot
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addChatMessage(msg, 'user');
+    input.value = '';
+
+    fetch('/chatbot', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        addChatMessage(data.reply, 'bot');
+    });
+}
+
+function addChatMessage(msg, type) {
+    const body = document.getElementById('chatbot-body');
+    const div = document.createElement('div');
+    div.className = type + '-message';
+    div.innerHTML = '<strong>' + (type === 'user' ? 'You' : 'AI') + ':</strong> ' + msg;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+}
+
+function toggleChatbot() {
+    const chatbot = document.getElementById('chatbot');
+    chatbot.classList.toggle('minimized');
+}
+
+// Page Load Animation
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('page-loaded');
+});
+</script>
+
+</body>
+</html>

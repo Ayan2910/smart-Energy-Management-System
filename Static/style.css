@@ -1,0 +1,1241 @@
+/* =====================================================
+   INDUSTRY EDITION - ENHANCED STYLING
+   Features: Glassmorphism, Animations, Dark Mode, IoT
+===================================================== */
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+    --primary: #00b4ff;
+    --secondary: #007bff;
+    --success: #20c997;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --dark: #0a0e27;
+    --light: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body {
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0a0e27 100%);
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    scroll-behavior: smooth;
+}
+
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.page-loaded {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TOP NAVIGATION ===== */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-left h1 {
+    font-size: 24px;
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.badge {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.user-greeting {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    background: var(--glass-bg);
+}
+
+.nav-link.logout {
+    background: var(--danger);
+}
+
+.wallet-badge {
+    background: var(--success);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* ===== IOT DASHBOARD ===== */
+.iot-dashboard {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.iot-dashboard h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.iot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.iot-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.iot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 180, 255, 0.3);
+}
+
+.iot-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.iot-label {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+.iot-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-container {
+    max-width: 1200px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--primary), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: 0.7;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* ===== FORMS ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.2);
+}
+
+/* ===== SMART FEATURES ===== */
+.smart-features {
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(0, 180, 255, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 180, 255, 0.3);
+}
+
+.smart-features h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.toggle-switch input {
+    width: 50px;
+    height: 26px;
+    opacity: 0;
+    position: absolute;
+}
+
+.slider {
+    width: 50px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    position: relative;
+    transition: 0.3s;
+    margin-right: 10px;
+}
+
+.slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked + .slider {
+    background: var(--success);
+}
+
+.toggle-switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.toggle-label {
+    font-size: 14px;
+}
+
+/* ===== EQUIPMENT SECTION ===== */
+.equipment-section {
+    margin: 30px 0;
+}
+
+.equipment-section h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.equipment-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.equipment-item label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.iot-badge, .critical-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+.iot-badge {
+    background: var(--primary);
+}
+
+.critical-badge {
+    background: var(--danger);
+}
+
+.equipment-input {
+    margin: 0;
+}
+
+/* ===== BUTTONS ===== */
+.predict-btn, .btn-primary, .btn-secondary, .btn-success, .btn-info {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    color: #fff;
+}
+
+.predict-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    margin-top: 30px;
+}
+
+.predict-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 180, 255, 0.5);
+}
+
+.btn-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    to { left: 100%; }
+}
+
+/* ===== ML PANEL ===== */
+.ml-panel {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.ml-panel h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+#ml-predictions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.ml-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ml-icon {
+    font-size: 36px;
+}
+
+.ml-content strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.ml-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ===== RESULTS PAGE ===== */
+.results-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 30px;
+}
+
+.prediction-metadata-banner {
+    background: linear-gradient(135deg, rgba(0, 180, 255, 0.15), rgba(0, 123, 255, 0.15));
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    border-radius: 18px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.prediction-metadata-banner .metadata-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.metadata-icon {
+    font-size: 28px;
+}
+
+.metadata-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.metadata-content small {
+    font-size: 11px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metadata-content strong {
+    font-size: 16px;
+    color: #fff;
+    margin-top: 2px;
+}
+
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    padding: 25px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.metric-card.primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.metric-card.success {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+}
+
+.metric-card.warning {
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+}
+
+.metric-card.danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.metric-icon {
+    font-size: 48px;
+}
+
+.metric-content h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.metric-content p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ===== SMART SAVINGS BANNER ===== */
+.smart-savings-banner {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+    padding: 25px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(32, 201, 151, 0.3);
+}
+
+.savings-icon {
+    font-size: 48px;
+}
+
+.savings-content h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.savings-money {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ===== ANALYSIS GRID ===== */
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.analysis-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.analysis-card h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.analysis-card canvas {
+    max-height: 300px;
+}
+
+.chart-legend {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== SUSTAINABILITY SCORE ===== */
+.sustainability-score {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid;
+    position: relative;
+}
+
+.score-circle.A\+ {
+    border-color: #20c997;
+    background: rgba(32, 201, 151, 0.1);
+}
+
+.score-circle.A {
+    border-color: #28a745;
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.score-circle.B\+, .score-circle.B {
+    border-color: #ffc107;
+    background: rgba(255, 193, 7, 0.1);
+}
+
+.score-circle.C {
+    border-color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.score-value {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.score-grade {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+.sustainability-breakdown {
+    margin-top: 25px;
+}
+
+.breakdown-item {
+    margin-bottom: 15px;
+}
+
+.breakdown-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+.progress-bar.danger .progress-fill {
+    background: var(--danger);
+}
+
+.breakdown-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ===== RENEWABLE ENERGY ===== */
+.renewable-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-content strong {
+    display: block;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.stat-content span {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ===== EXPLAINABLE AI ===== */
+.explainable-ai {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 30px;
+}
+
+.explainable-ai h3 {
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.ai-explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.explanation-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.explain-icon {
+    font-size: 36px;
+}
+
+.explain-content h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.explain-content p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.explain-value {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ===== TABLES ===== */
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modern-table thead {
+    background: rgba(0, 180, 255, 0.2);
+}
+
+.modern-table th, .modern-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.appliance-table-section {
+    margin-bottom: 30px;
+}
+
+.appliance-table-section h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-buttons a, .action-buttons button {
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success), #17a2b8);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+/* ===== ENHANCED CHATBOT ===== */
+.chatbot-enhanced {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 350px;
+    background: var(--dark);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    z-index: 9999;
+    transition: all 0.3s;
+}
+
+.chatbot-enhanced.minimized {
+    height: 60px;
+}
+
+.chatbot-enhanced.minimized .chatbot-body,
+.chatbot-enhanced.minimized .chatbot-input {
+    display: none;
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.chatbot-toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chatbot-body {
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(10, 14, 39, 0.95);
+}
+
+.bot-message, .user-message {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bot-message {
+    background: rgba(0, 180, 255, 0.1);
+    border-left: 3px solid var(--primary);
+}
+
+.user-message {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 3px solid var(--warning);
+    text-align: right;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    gap: 10px;
+}
+
+.chatbot-input input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.chatbot-input button {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ===== QUICK ACTIONS ===== */
+.quick-actions {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: rgba(0, 180, 255, 0.2);
+    transform: translateX(5px);
+}
+
+/* ===== DIGITAL TWIN ===== */
+.digital-twin-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.twin-canvas-wrapper {
+    position: relative;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    grid-row: 1 / 3;
+}
+
+#twinCanvas {
+    width: 100%;
+    height: 100%;
+}
+
+.canvas-overlay {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 10;
+}
+
+.twin-data-panel, .twin-inventory, .twin-controls {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.metric-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.metric-label {
+    display: block;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+}
+
+.metric-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ===== BLOCKCHAIN MARKETPLACE ===== */
+.marketplace-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.marketplace-hero {
+    text-align: center;
+    padding: 50px 0;
+    margin-bottom: 40px;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 30px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.stat span {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.trading-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.trading-panel, .market-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.panel-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: var(--primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.trade-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.trade-btn.buy {
+    background: var(--success);
+    color: #fff;
+}
+
+.trade-btn.sell {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .digital-twin-container, .trading-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-grid, .toggle-grid, .renewable-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hero-metrics, .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chatbot-enhanced {
+        width: calc(100% - 40px);
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+/* ===== HISTORY SECTION ===== */
+.history-section {
+    max-width: 1400px;
+    margin: 50px auto;
+    padding: 0 30px 50px;
+}
+
+.history-section h3 {
+    margin-bottom: 30px;
+    font-size: 26px;
+    text-align: center;
+}
+
+.history-chart-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 30px;
+    min-height: 400px;
+}
+
+.history-chart-container canvas {
+    max-height: 350px !important;
+    height: 350px !important;
+}
+
+.history-table {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.score-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--success), #17a2b8);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Ensure scrolling works properly */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-bottom: 50px;
+}
+
+.container {
+    margin-bottom: 30px;
+}
+
+/* Fix chart canvas height issues */
+canvas {
+    max-height: 400px !important;
+}
+
+.analysis-card canvas {
+    max-height: 300px !important;
+    height: 300px !important;
+}
+
+/* Ensure proper z-index layering */
+.iot-dashboard {
+    position: relative;
+    z-index: 1;
+}
+
+.ml-panel {
+    position: relative;
+    z-index: 1;
+}
+
+.history-section {
+    position: relative;
+    z-index: 1;
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Energy Trading</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="blockchain-bg">
+
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>⛓️ Blockchain Energy Marketplace</h1>
+    </div>
+    <div class="nav-right">
+        <span class="wallet-badge">💰 Wallet: ₹2,450</span>
+        <a href="/dashboard" class="nav-link">🏠 Dashboard</a>
+        <a href="/logout" class="nav-link">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="marketplace-container">
+
+    <!-- Hero Section -->
+    <div class="marketplace-hero">
+        <h2>🌍 Peer-to-Peer Energy Trading Platform</h2>
+        <p>Buy and sell renewable energy with blockchain-verified transactions</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <strong>1,247</strong>
+                <span>Active Traders</span>
+            </div>
+            <div class="stat">
+                <strong>45,892 kWh</strong>
+                <span>Energy Traded Today</span>
+            </div>
+            <div class="stat">
+                <strong>₹6.8/unit</strong>
+                <span>Average Price</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Energy Portfolio -->
+    <div class="portfolio-section">
+        <h3>📊 Your Energy Portfolio</h3>
+        <div class="portfolio-cards">
+            <div class="portfolio-card">
+                <div class="portfolio-icon">☀️</div>
+                <div class="portfolio-info">
+                    <h4>Solar Generation</h4>
+                    <p class="portfolio-value">125 kWh <span class="trend up">+12%</span></p>
+                    <p class="portfolio-sub">Available for sale: 85 kWh</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-icon">🔋</div>
+                <div class="portfolio-info">
+                    <h4>Battery Storage</h4>
+                    <p class="portfolio-value">65% <span class="trend neutral">0%</span></p>
+                    <p class="portfolio-sub">Capacity: 15 kWh</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-icon">💹</div>
+                <div class="portfolio-info">
+                    <h4>Trading Revenue</h4>
+                    <p class="portfolio-value">₹2,340 <span class="trend up">+8%</span></p>
+                    <p class="portfolio-sub">This month</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trading Interface -->
+    <div class="trading-grid">
+        
+        <!-- Buy/Sell Panel -->
+        <div class="trading-panel">
+            <div class="panel-tabs">
+                <button class="tab active" onclick="switchTab('buy')">🛒 Buy Energy</button>
+                <button class="tab" onclick="switchTab('sell')">💰 Sell Energy</button>
+            </div>
+            
+            <div id="buyPanel" class="tab-content active">
+                <h4>Buy Renewable Energy</h4>
+                <form class="trading-form">
+                    <label>Energy Amount (kWh)</label>
+                    <input type="number" placeholder="Enter amount" value="50">
+                    
+                    <label>Price per Unit (₹)</label>
+                    <input type="number" placeholder="Max price" value="6.5" step="0.1">
+                    
+                    <label>Energy Source</label>
+                    <select>
+                        <option>☀️ Solar</option>
+                        <option>🌬️ Wind</option>
+                        <option>💧 Hydro</option>
+                        <option>🌾 Biomass</option>
+                    </select>
+                    
+                    <div class="trade-summary">
+                        <div class="summary-row">
+                            <span>Amount:</span>
+                            <strong>50 kWh</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Cost:</span>
+                            <strong>₹325</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Network Fee:</span>
+                            <strong>₹5 (1.5%)</strong>
+                        </div>
+                    </div>
+                    
+                    <button type="button" onclick="executeTrade('buy')" class="trade-btn buy">
+                        ⚡ Execute Buy Order
+                    </button>
+                </form>
+            </div>
+            
+            <div id="sellPanel" class="tab-content">
+                <h4>Sell Excess Energy</h4>
+                <form class="trading-form">
+                    <label>Energy Amount (kWh)</label>
+                    <input type="number" placeholder="Available: 85 kWh" value="50">
+                    
+                    <label>Price per Unit (₹)</label>
+                    <input type="number" placeholder="Your price" value="7.0" step="0.1">
+                    
+                    <label>Source Certificate</label>
+                    <select>
+                        <option>☀️ Rooftop Solar - Verified</option>
+                        <option>🔋 Battery Discharge</option>
+                    </select>
+                    
+                    <div class="trade-summary">
+                        <div class="summary-row">
+                            <span>Amount:</span>
+                            <strong>50 kWh</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Revenue:</span>
+                            <strong>₹350</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Network Fee:</span>
+                            <strong>₹5.25 (1.5%)</strong>
+                        </div>
+                        <div class="summary-row success">
+                            <span>Net Earnings:</span>
+                            <strong>₹344.75</strong>
+                        </div>
+                    </div>
+                    
+                    <button type="button" onclick="executeTrade('sell')" class="trade-btn sell">
+                        💰 List for Sale
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Live Market -->
+        <div class="market-panel">
+            <h3>📈 Live Energy Market</h3>
+            <div class="market-orders">
+                <div class="order-book">
+                    <h4 class="buy-header">Buy Orders</h4>
+                    <div class="order-list">
+                        <div class="order-item buy">
+                            <span class="order-user">User #4582</span>
+                            <span class="order-amount">30 kWh</span>
+                            <span class="order-price">@ ₹6.8</span>
+                        </div>
+                        <div class="order-item buy">
+                            <span class="order-user">User #3291</span>
+                            <span class="order-amount">55 kWh</span>
+                            <span class="order-price">@ ₹6.5</span>
+                        </div>
+                        <div class="order-item buy">
+                            <span class="order-user">User #7834</span>
+                            <span class="order-amount">100 kWh</span>
+                            <span class="order-price">@ ₹6.2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-book">
+                    <h4 class="sell-header">Sell Orders</h4>
+                    <div class="order-list">
+                        <div class="order-item sell">
+                            <span class="order-user">User #1245</span>
+                            <span class="order-amount">45 kWh</span>
+                            <span class="order-price">@ ₹7.2</span>
+                        </div>
+                        <div class="order-item sell">
+                            <span class="order-user">User #8902</span>
+                            <span class="order-amount">80 kWh</span>
+                            <span class="order-price">@ ₹7.5</span>
+                        </div>
+                        <div class="order-item sell">
+                            <span class="order-user">User #5671</span>
+                            <span class="order-amount">120 kWh</span>
+                            <span class="order-price">@ ₹7.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-chart">
+                <h4>24h Price Trend</h4>
+                <canvas id="priceChart" height="150"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="transactions-section">
+        <h3>🔗 Blockchain Transaction History</h3>
+        <table class="transaction-table">
+            <thead>
+                <tr>
+                    <th>Block Hash</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>0x4f8a...9e2c</code></td>
+                    <td><span class="badge sell">SELL</span></td>
+                    <td>50 kWh</td>
+                    <td>₹7.0</td>
+                    <td>₹350</td>
+                    <td><span class="status confirmed">✓ Confirmed</span></td>
+                    <td>2 hours ago</td>
+                </tr>
+                <tr>
+                    <td><code>0x7c2b...4a1d</code></td>
+                    <td><span class="badge buy">BUY</span></td>
+                    <td>30 kWh</td>
+                    <td>₹6.5</td>
+                    <td>₹195</td>
+                    <td><span class="status confirmed">✓ Confirmed</span></td>
+                    <td>5 hours ago</td>
+                </tr>
+                <tr>
+                    <td><code>0x9e1a...6f3b</code></td>
+                    <td><span class="badge sell">SELL</span></td>
+                    <td>75 kWh</td>
+                    <td>₹7.2</td>
+                    <td>₹540</td>
+                    <td><span class="status pending">⏳ Pending</span></td>
+                    <td>1 day ago</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Smart Contracts -->
+    <div class="smart-contracts">
+        <h3>📜 Active Smart Contracts</h3>
+        <div class="contract-grid">
+            <div class="contract-card">
+                <h4>⏰ Time-based Trading</h4>
+                <p>Automatically sell excess solar during peak hours (2-6 PM)</p>
+                <div class="contract-status active">Active</div>
+            </div>
+            <div class="contract-card">
+                <h4>🔋 Battery Arbitrage</h4>
+                <p>Buy low during off-peak, sell high during peak</p>
+                <div class="contract-status active">Active</div>
+            </div>
+            <div class="contract-card">
+                <h4>🤝 Group Buying</h4>
+                <p>Pool with neighbors for bulk renewable energy purchase</p>
+                <div class="contract-status inactive">Inactive</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Price Chart
+const ctx = document.getElementById('priceChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+        datasets: [{
+            label: 'Energy Price (₹/kWh)',
+            data: [6.2, 5.8, 6.5, 7.8, 8.2, 7.5, 6.8],
+            borderColor: '#00b4ff',
+            backgroundColor: 'rgba(0, 180, 255, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: { beginAtZero: false }
+        }
+    }
+});
+
+// Tab Switching
+function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    
+    if (tab === 'buy') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('buyPanel').classList.add('active');
+    } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('sellPanel').classList.add('active');
+    }
+}
+
+// Execute Trade
+function executeTrade(type) {
+    const hash = '0x' + Math.random().toString(16).substr(2, 8) + '...' + Math.random().toString(16).substr(2, 4);
+    
+    if (type === 'buy') {
+        alert(`🛒 BUY ORDER EXECUTED\n\n✓ Transaction Hash: ${hash}\n✓ Amount: 50 kWh\n✓ Price: ₹6.5/unit\n✓ Total: ₹330\n\n⏳ Confirming on blockchain...`);
+    } else {
+        alert(`💰 SELL ORDER LISTED\n\n✓ Transaction Hash: ${hash}\n✓ Amount: 50 kWh\n✓ Price: ₹7.0/unit\n✓ Expected Revenue: ₹344.75\n\n⏳ Waiting for buyers...`);
+    }
+}
+</script>
+
+</body>
+</html>

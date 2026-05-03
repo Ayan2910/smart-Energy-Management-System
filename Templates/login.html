@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy AI - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e27, #16213e);
+        }
+        
+        .login-wrapper {
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .lamp-animation {
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+        
+        .lamp {
+            width: 100px;
+            height: 150px;
+            background: linear-gradient(135deg, #555, #333);
+            margin: 0 auto;
+            border-radius: 50px 50px 30px 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.8s ease;
+        }
+        
+        .lamp.on {
+            background: linear-gradient(135deg, #fff4a3, #ffd700);
+            box-shadow: 0 0 100px rgba(255, 244, 163, 0.8),
+                        0 0 200px rgba(255, 215, 0, 0.6);
+            animation: glow 1s ease-in;
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .lamp::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        .lamp-text {
+            margin-top: 20px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .login-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .login-card h2 {
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #00b4ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .login-card input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 15px;
+        }
+        
+        .login-card input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .login-card button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00b4ff, #007bff);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 180, 255, 0.4);
+        }
+        
+        .register-link {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .register-link a {
+            color: #00b4ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="login-container">
+
+    <div class="login-wrapper">
+        <!-- Lamp Animation -->
+        <div class="lamp-animation" id="lampAnimation" onclick="turnOnLight()">
+            <div class="lamp" id="lamp"></div>
+            <p class="lamp-text" id="lampText">💡 Click the lamp to illuminate</p>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="login-card" id="loginCard">
+            <h2>⚡ Smart Energy AI</h2>
+            <p style="margin-bottom: 25px; color: rgba(255,255,255,0.7);">Industry Edition - Login</p>
+            
+            <form method="POST">
+                <input type="email" name="email" placeholder="📧 Email Address" required>
+                <input type="password" name="password" placeholder="🔒 Password" required>
+                
+                <div style="text-align: right; margin: -10px 0 15px;">
+                    <a href="/forgot-password" style="font-size: 13px; color: #00b4ff; text-decoration: none;">Forgot Password?</a>
+                </div>
+                
+                <button type="submit">🚀 Login</button>
+            </form>
+            
+            <p class="register-link">
+                New user? <a href="/register">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let lightOn = false;
+        
+        function turnOnLight() {
+            if (lightOn) return;
+            
+            const lamp = document.getElementById('lamp');
+            const card = document.getElementById('loginCard');
+            const text = document.getElementById('lampText');
+            
+            lamp.classList.add('on');
+            text.textContent = '✨ Welcome to Smart Energy!';
+            
+            setTimeout(() => {
+                card.classList.add('show');
+            }, 600);
+            
+            lightOn = true;
+        }
+        
+        // Removed auto-show - user must click lamp
+    </script>
+
+</body>
+</html>

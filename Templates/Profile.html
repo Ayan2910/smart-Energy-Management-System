@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Smart Energy AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>👤 My Profile</h1>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-link">🏠 Dashboard</a>
+        <a href="/logout" class="nav-link logout">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="profile-container">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-photo-section">
+            <img src="{{ url_for('static', filename='uploads/profiles/' + user.profile_photo) if user.profile_photo != 'default.png' else url_for('static', filename='default.png') }}" 
+                 alt="Profile Photo" 
+                 class="profile-photo"
+                 id="profilePreview">
+            
+            <div class="photo-upload-buttons">
+                <label for="photoFile" class="upload-btn">📁 Choose from Device</label>
+                <input type="file" id="photoFile" accept="image/*" style="display: none;" onchange="uploadPhoto(this)">
+                
+                <button onclick="openCamera()" class="upload-btn">📷 Take Photo</button>
+            </div>
+            
+            <form id="photoForm" method="POST" enctype="multipart/form-data" style="display: none;">
+                <input type="hidden" name="action" value="update_photo">
+                <input type="file" name="profile_photo" id="photoInput" accept="image/*">
+            </form>
+        </div>
+        
+        <div class="profile-info">
+            <h2>{{ user.name }}</h2>
+            <p class="account-id">Account ID: <code>{{ user.account_id }}</code></p>
+            <p>📧 {{ user.email }}</p>
+            <p>📱 {{ user.mobile if user.mobile else 'Not set' }}</p>
+            <p>🎯 Preferred Sector: <strong>{{ user.preferred_sector | capitalize }}</strong></p>
+            <p style="font-size: 13px; opacity: 0.7;">👤 Member since: {{ user.created_at[:10] }}</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs">
+        <button class="tab-btn active" onclick="switchTab('edit-profile')">✏️ Edit Profile</button>
+        <button class="tab-btn" onclick="switchTab('change-password')">🔐 Change Password</button>
+        <button class="tab-btn" onclick="switchTab('history-all')">📊 All History</button>
+        <button class="tab-btn" onclick="switchTab('history-home')">🏠 Home</button>
+        <button class="tab-btn" onclick="switchTab('history-industry')">🏭 Industry</button>
+        <button class="tab-btn" onclick="switchTab('history-medical')">🏥 Medical</button>
+    </div>
+
+    <!-- Tab Content: Edit Profile -->
+    <div id="edit-profile" class="tab-content active">
+        <h3>✏️ Edit Profile Information</h3>
+        <form method="POST" class="profile-form">
+            <input type="hidden" name="action" value="update_profile">
+            
+            <label>👤 Full Name</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+            
+            <label>📱 Mobile Number</label>
+            <input type="tel" name="mobile" value="{{ user.mobile if user.mobile else '' }}" placeholder="+91 1234567890">
+            
+            <label>🎯 Preferred Sector (Default Dashboard View)</label>
+            <select name="preferred_sector" required>
+                <option value="home" {% if user.preferred_sector == 'home' %}selected{% endif %}>🏠 Home / Residential</option>
+                <option value="industry" {% if user.preferred_sector == 'industry' %}selected{% endif %}>🏭 Industry / Manufacturing</option>
+                <option value="medical" {% if user.preferred_sector == 'medical' %}selected{% endif %}>🏥 Medical / Healthcare</option>
+            </select>
+            <small style="display: block; margin-top: -10px; margin-bottom: 15px; opacity: 0.7;">
+                This determines which type of predictions you see by default and which history is shown first
+            </small>
+            
+            <button type="submit">💾 Save Changes</button>
+        </form>
+    </div>
+
+    <!-- Tab Content: Change Password -->
+    <div id="change-password" class="tab-content">
+        <h3>🔐 Change Password</h3>
+        <form method="POST" class="profile-form">
+            <input type="hidden" name="action" value="change_password">
+            
+            <label>🔒 Current Password</label>
+            <input type="password" name="current_password" placeholder="Enter current password" required>
+            
+            <label>🔑 New Password</label>
+            <input type="password" name="new_password" placeholder="Enter new password" required minlength="8">
+            
+            <label>✅ Confirm New Password</label>
+            <input type="password" name="confirm_password" placeholder="Re-enter new password" required minlength="8">
+            
+            <button type="submit">🔐 Change Password</button>
+        </form>
+    </div>
+
+    <!-- Tab Content: All History -->
+    <div id="history-all" class="tab-content">
+        <h3>📊 All Prediction History (Last 10)</h3>
+        {% if all_history %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Sector</th>
+                    <th>Energy (kWh)</th>
+                    <th>Carbon (kg CO₂)</th>
+                    <th>Sustainability Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in all_history %}
+                <tr>
+                    <td>{{ item.timestamp[:10] }}</td>
+                    <td>
+                        {% if item.sector == 'home' %}🏠 Home
+                        {% elif item.sector == 'industry' %}🏭 Industry
+                        {% elif item.sector == 'medical' %}🏥 Medical
+                        {% endif %}
+                    </td>
+                    <td>{{ item.energy }}</td>
+                    <td>{{ item.carbon }}</td>
+                    <td><span class="score-badge">{{ item.sustainability_score }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; opacity: 0.7; padding: 40px;">No predictions yet. Make your first prediction!</p>
+        {% endif %}
+    </div>
+
+    <!-- Tab Content: Home History -->
+    <div id="history-home" class="tab-content">
+        <h3>🏠 Home Predictions (Last 10)</h3>
+        {% if home_history %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Energy (kWh)</th>
+                    <th>Carbon (kg CO₂)</th>
+                    <th>Sustainability Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in home_history %}
+                <tr>
+                    <td>{{ item.timestamp[:10] }}</td>
+                    <td>{{ item.energy }}</td>
+                    <td>{{ item.carbon }}</td>
+                    <td><span class="score-badge">{{ item.sustainability_score }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; opacity: 0.7; padding: 40px;">No home predictions yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Tab Content: Industry History -->
+    <div id="history-industry" class="tab-content">
+        <h3>🏭 Industry Predictions (Last 10)</h3>
+        {% if industry_history %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Energy (kWh)</th>
+                    <th>Carbon (kg CO₂)</th>
+                    <th>Sustainability Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in industry_history %}
+                <tr>
+                    <td>{{ item.timestamp[:10] }}</td>
+                    <td>{{ item.energy }}</td>
+                    <td>{{ item.carbon }}</td>
+                    <td><span class="score-badge">{{ item.sustainability_score }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; opacity: 0.7; padding: 40px;">No industry predictions yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Tab Content: Medical History -->
+    <div id="history-medical" class="tab-content">
+        <h3>🏥 Medical Predictions (Last 10)</h3>
+        {% if medical_history %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Energy (kWh)</th>
+                    <th>Carbon (kg CO₂)</th>
+                    <th>Sustainability Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in medical_history %}
+                <tr>
+                    <td>{{ item.timestamp[:10] }}</td>
+                    <td>{{ item.energy }}</td>
+                    <td>{{ item.carbon }}</td>
+                    <td><span class="score-badge">{{ item.sustainability_score }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; opacity: 0.7; padding: 40px;">No medical predictions yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+// Tab switching
+function switchTab(tabId) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// Photo upload from device
+function uploadPhoto(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('profilePreview').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+        
+        // Copy file to hidden form and submit
+        const photoInput = document.getElementById('photoInput');
+        photoInput.files = input.files;
+        document.getElementById('photoForm').submit();
+    }
+}
+
+// Camera access
+function openCamera() {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(stream) {
+                alert('📷 Camera feature requires HTTPS in production.\n\nFor demo: Use "Choose from Device" to upload a photo.');
+                stream.getTracks().forEach(track => track.stop());
+            })
+            .catch(function(err) {
+                alert('📷 Camera access requires HTTPS.\n\nPlease use "Choose from Device" instead.');
+            });
+    } else {
+        alert('📷 Camera not supported in this browser.\n\nPlease use "Choose from Device".');
+    }
+}
+</script>
+
+<style>
+.profile-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+}
+
+.profile-header {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 30px;
+}
+
+.profile-photo-section {
+    text-align: center;
+}
+
+.profile-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #00b4ff;
+    box-shadow: 0 10px 30px rgba(0, 180, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+.photo-upload-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upload-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #00b4ff, #007bff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 180, 255, 0.4);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    margin-bottom: 15px;
+    font-size: 32px;
+    text-align: left;
+}
+
+.profile-info p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.account-id {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.account-id code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.profile-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #00b4ff, #007bff);
+    border-color: #00b4ff;
+}
+
+.tab-content {
+    display: none;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.profile-form {
+    max-width: 600px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-table th {
+    background: rgba(0, 180, 255, 0.1);
+    font-weight: 600;
+}
+
+.history-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-info h2 {
+        text-align: center;
+    }
+}
+</style>
+
+</body>
+</html>

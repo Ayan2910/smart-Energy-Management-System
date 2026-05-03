@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Twin - 3D Energy Visualization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="digital-twin-bg">
+
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>🏗️ Digital Twin Visualization</h1>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-link">🏠 Dashboard</a>
+        <a href="/logout" class="nav-link">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="digital-twin-container">
+    
+    <!-- 3D Canvas -->
+    <div class="twin-canvas-wrapper">
+        <canvas id="twinCanvas"></canvas>
+        <div class="canvas-overlay">
+            <h2>⚡ Real-time Energy Flow Simulation</h2>
+            <p>Interactive 3D visualization of your energy infrastructure</p>
+        </div>
+    </div>
+
+    <!-- Live Data Panel -->
+    <div class="twin-data-panel">
+        <h3>📊 Live System Metrics</h3>
+        
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">Grid Input</span>
+                <span class="metric-value" id="grid-input">--</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Solar Generation</span>
+                <span class="metric-value" id="solar-gen">--</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Total Consumption</span>
+                <span class="metric-value" id="consumption">--</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Battery Storage</span>
+                <span class="metric-value" id="battery">--</span>
+            </div>
+        </div>
+
+        <div class="energy-flow-diagram">
+            <h4>Energy Flow Map</h4>
+            <svg width="100%" height="200" viewBox="0 0 600 200">
+                <!-- Grid -->
+                <circle cx="100" cy="100" r="40" fill="#007bff" opacity="0.3"/>
+                <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="12">Grid</text>
+                
+                <!-- Solar -->
+                <circle cx="300" cy="50" r="35" fill="#ffc107" opacity="0.3"/>
+                <text x="300" y="55" text-anchor="middle" fill="#fff" font-size="12">Solar</text>
+                
+                <!-- Battery -->
+                <circle cx="500" cy="100" r="35" fill="#20c997" opacity="0.3"/>
+                <text x="500" y="105" text-anchor="middle" fill="#fff" font-size="12">Battery</text>
+                
+                <!-- Load -->
+                <circle cx="300" cy="150" r="40" fill="#dc3545" opacity="0.3"/>
+                <text x="300" y="155" text-anchor="middle" fill="#fff" font-size="12">Load</text>
+                
+                <!-- Flow Lines -->
+                <line x1="140" y1="100" x2="260" y2="140" stroke="#00b4ff" stroke-width="3" stroke-dasharray="5,5">
+                    <animate attributeName="stroke-dashoffset" from="0" to="10" dur="1s" repeatCount="indefinite"/>
+                </line>
+                <line x1="300" y1="85" x2="300" y2="110" stroke="#ffc107" stroke-width="3" stroke-dasharray="5,5">
+                    <animate attributeName="stroke-dashoffset" from="0" to="10" dur="1s" repeatCount="indefinite"/>
+                </line>
+                <line x1="460" y1="100" x2="340" y2="140" stroke="#20c997" stroke-width="3" stroke-dasharray="5,5">
+                    <animate attributeName="stroke-dashoffset" from="0" to="10" dur="1s" repeatCount="indefinite"/>
+                </line>
+            </svg>
+        </div>
+
+        <div class="system-health">
+            <h4>System Health</h4>
+            <div class="health-item">
+                <span>Grid Stability</span>
+                <div class="health-bar"><div class="health-fill" style="width: 92%"></div></div>
+                <span class="health-percent">92%</span>
+            </div>
+            <div class="health-item">
+                <span>Solar Efficiency</span>
+                <div class="health-bar"><div class="health-fill" style="width: 85%"></div></div>
+                <span class="health-percent">85%</span>
+            </div>
+            <div class="health-item">
+                <span>Battery Health</span>
+                <div class="health-bar"><div class="health-fill" style="width: 78%"></div></div>
+                <span class="health-percent">78%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Inventory -->
+    <div class="twin-inventory">
+        <h3>🔧 Connected Equipment</h3>
+        <div class="equipment-list">
+            <div class="equipment-card active">
+                <div class="eq-icon">❄️</div>
+                <div class="eq-info">
+                    <strong>Air Conditioners (3)</strong>
+                    <span>Status: Active | Power: 10.5 kW</span>
+                </div>
+            </div>
+            <div class="equipment-card active">
+                <div class="eq-icon">💡</div>
+                <div class="eq-info">
+                    <strong>Smart Lights (15)</strong>
+                    <span>Status: Active | Power: 0.9 kW</span>
+                </div>
+            </div>
+            <div class="equipment-card">
+                <div class="eq-icon">🧊</div>
+                <div class="eq-info">
+                    <strong>Refrigerators (2)</strong>
+                    <span>Status: Standby | Power: 2.4 kW</span>
+                </div>
+            </div>
+            <div class="equipment-card active">
+                <div class="eq-icon">🌀</div>
+                <div class="eq-info">
+                    <strong>Fans (6)</strong>
+                    <span>Status: Active | Power: 0.48 kW</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="twin-controls">
+        <h3>🎮 System Controls</h3>
+        <button class="control-btn" onclick="optimizeSystem()">⚡ Auto-Optimize</button>
+        <button class="control-btn" onclick="switchToSolar()">☀️ Solar Priority</button>
+        <button class="control-btn" onclick="peakShaving()">📊 Peak Shaving</button>
+        <button class="control-btn" onclick="emergencyMode()">🚨 Emergency Mode</button>
+    </div>
+
+</div>
+
+<script>
+// Three.js Scene Setup
+let scene, camera, renderer, particles = [];
+
+function init3DScene() {
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0e27);
+    
+    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 5;
+    
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('twinCanvas'), antialias: true });
+    renderer.setSize(window.innerWidth * 0.65, window.innerHeight * 0.6);
+    
+    // Create energy particles
+    const particleGeometry = new THREE.SphereGeometry(0.05, 8, 8);
+    const particleMaterial = new THREE.MeshBasicMaterial({ color: 0x00b4ff });
+    
+    for (let i = 0; i < 100; i++) {
+        const particle = new THREE.Mesh(particleGeometry, particleMaterial);
+        particle.position.set(
+            Math.random() * 10 - 5,
+            Math.random() * 10 - 5,
+            Math.random() * 10 - 5
+        );
+        particle.velocity = {
+            x: (Math.random() - 0.5) * 0.02,
+            y: (Math.random() - 0.5) * 0.02,
+            z: (Math.random() - 0.5) * 0.02
+        };
+        scene.add(particle);
+        particles.push(particle);
+    }
+    
+    // Add central energy hub
+    const hubGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+    const hubMaterial = new THREE.MeshBasicMaterial({ 
+        color: 0xffc107, 
+        wireframe: true 
+    });
+    const hub = new THREE.Mesh(hubGeometry, hubMaterial);
+    scene.add(hub);
+    
+    animate();
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    // Animate particles
+    particles.forEach(particle => {
+        particle.position.x += particle.velocity.x;
+        particle.position.y += particle.velocity.y;
+        particle.position.z += particle.velocity.z;
+        
+        // Bounce off boundaries
+        if (Math.abs(particle.position.x) > 5) particle.velocity.x *= -1;
+        if (Math.abs(particle.position.y) > 5) particle.velocity.y *= -1;
+        if (Math.abs(particle.position.z) > 5) particle.velocity.z *= -1;
+    });
+    
+    scene.rotation.y += 0.001;
+    
+    renderer.render(scene, camera);
+}
+
+// Initialize
+init3DScene();
+
+// Update live metrics
+function updateMetrics() {
+    document.getElementById('grid-input').textContent = (Math.random() * 50 + 100).toFixed(1) + ' kW';
+    document.getElementById('solar-gen').textContent = (Math.random() * 30 + 20).toFixed(1) + ' kW';
+    document.getElementById('consumption').textContent = (Math.random() * 80 + 120).toFixed(1) + ' kW';
+    document.getElementById('battery').textContent = (Math.random() * 20 + 60).toFixed(0) + '%';
+}
+
+setInterval(updateMetrics, 2000);
+updateMetrics();
+
+// Control Functions
+function optimizeSystem() {
+    alert('🔧 System Optimization Initiated\n\n✓ Load balancing activated\n✓ Smart scheduling enabled\n✓ Peak demand reduced by 15%');
+}
+
+function switchToSolar() {
+    alert('☀️ Solar Priority Mode\n\n✓ Grid draw minimized\n✓ Battery charging from solar\n✓ Estimated savings: ₹450/day');
+}
+
+function peakShaving() {
+    alert('📊 Peak Shaving Active\n\n✓ Non-critical loads scheduled\n✓ Battery discharge during peaks\n✓ Demand charges reduced by 25%');
+}
+
+function emergencyMode() {
+    alert('🚨 Emergency Backup Mode\n\n✓ Critical systems prioritized\n✓ Battery reserve activated\n✓ Grid failover ready');
+}
+
+// Handle window resize
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth * 0.65, window.innerHeight * 0.6);
+});
+</script>
+
+</body>
+</html>

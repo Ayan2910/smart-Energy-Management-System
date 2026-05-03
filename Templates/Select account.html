@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Account - Smart Energy AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container" style="max-width: 600px;">
+    <h2>🔐 Select Your Account</h2>
+    <p class="subtitle">Multiple accounts found. Please select which one to use:</p>
+    
+    <form method="POST">
+        <div class="account-selector">
+            {% for account in accounts %}
+            <label class="account-option">
+                <input type="radio" name="account_id" value="{{ account.id }}" required>
+                <div class="account-card">
+                    <div class="account-icon">
+                        {% if account.sector == 'home' %}
+                            🏠
+                        {% elif account.sector == 'industry' %}
+                            🏭
+                        {% elif account.sector == 'medical' %}
+                            🏥
+                        {% endif %}
+                    </div>
+                    <div class="account-info">
+                        <strong>{{ account.name }}</strong>
+                        <span>{{ account.sector | capitalize }} Account</span>
+                        <small>ID: {{ account.id }}</small>
+                    </div>
+                </div>
+            </label>
+            {% endfor %}
+        </div>
+        
+        <button type="submit">Continue →</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="/" style="color: rgba(255,255,255,0.7); text-decoration: none;">← Back to Login</a>
+    </p>
+</div>
+
+<style>
+.account-selector {
+    margin: 30px 0;
+}
+
+.account-option {
+    display: block;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.account-option input[type="radio"] {
+    display: none;
+}
+
+.account-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s;
+}
+
+.account-option input[type="radio"]:checked + .account-card {
+    background: rgba(0, 180, 255, 0.15);
+    border-color: #00b4ff;
+}
+
+.account-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.account-icon {
+    font-size: 48px;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-info strong {
+    font-size: 18px;
+}
+
+.account-info span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.account-info small {
+    font-size: 11px;
+    opacity: 0.6;
+    font-family: monospace;
+}
+</style>
+
+</body>
+</html>

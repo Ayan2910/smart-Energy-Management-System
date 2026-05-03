@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Prediction Results - AI Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+
+<body class="result-bg">
+
+<!-- Navigation -->
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>⚡ Energy Analysis Report</h1>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-link">🏠 Dashboard</a>
+        <a href="/sustainability-dashboard" class="nav-link">📊 Sustainability</a>
+        <a href="/logout" class="nav-link">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="results-container">
+
+    <!-- Prediction Metadata Banner -->
+    <div class="prediction-metadata-banner">
+        <div class="metadata-item">
+            <span class="metadata-icon">🆔</span>
+            <div class="metadata-content">
+                <small>Prediction ID</small>
+                <strong>{{ result.prediction_id }}</strong>
+            </div>
+        </div>
+        <div class="metadata-item">
+            <span class="metadata-icon">🕒</span>
+            <div class="metadata-content">
+                <small>Generated At</small>
+                <strong>{{ result.timestamp[:19].replace('T', ' ') }}</strong>
+            </div>
+        </div>
+        <div class="metadata-item">
+            <span class="metadata-icon">📊</span>
+            <div class="metadata-content">
+                <small>Real-time Variation</small>
+                <strong>{{ result.variation_applied }}%</strong>
+            </div>
+        </div>
+        <div class="metadata-item">
+            <span class="metadata-icon">✨</span>
+            <div class="metadata-content">
+                <small>Status</small>
+                <strong style="color: #20c997;">LIVE PREDICTION</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Key Metrics -->
+    <div class="hero-metrics">
+        <div class="metric-card primary">
+            <div class="metric-icon">⚡</div>
+            <div class="metric-content">
+                <h3>{{ result.total_energy }} kWh</h3>
+                <p>Total Monthly Consumption</p>
+            </div>
+        </div>
+        
+        <div class="metric-card success">
+            <div class="metric-icon">🌱</div>
+            <div class="metric-content">
+                <h3>Grade {{ result.sustainability.grade }}</h3>
+                <p>Sustainability Score: {{ result.sustainability.score }}</p>
+            </div>
+        </div>
+        
+        <div class="metric-card warning">
+            <div class="metric-icon">💰</div>
+            <div class="metric-content">
+                <h3>₹{{ result.cost_optimization.optimized_cost }}</h3>
+                <p>Optimized Monthly Cost</p>
+            </div>
+        </div>
+        
+        <div class="metric-card danger">
+            <div class="metric-icon">🌍</div>
+            <div class="metric-content">
+                <h3>{{ result.carbon }} kg</h3>
+                <p>Carbon Footprint (CO₂)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Savings Summary -->
+    {% if result.smart_savings > 0 %}
+    <div class="smart-savings-banner">
+        <div class="savings-icon">🎉</div>
+        <div class="savings-content">
+            <h3>Smart IoT Mode Active!</h3>
+            <p>You're saving <strong>{{ result.smart_savings }} kWh</strong> monthly with {{ result.iot_enabled_devices|length }} IoT-enabled devices</p>
+            <p class="savings-money">Monthly Savings: ₹{{ result.cost_optimization.savings }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Main Analysis Grid -->
+    <div class="analysis-grid">
+        
+        <!-- Appliance-wise Breakdown -->
+        <div class="analysis-card">
+            <h3>📊 Energy Distribution</h3>
+            <canvas id="applianceChart"></canvas>
+            <div class="chart-legend">
+                <p><strong>Highest Consumer:</strong> {{ result.max_appliance | replace("_"," ") | capitalize }}</p>
+                <p><strong>Climate Factor:</strong> {{ result.climate | capitalize }} (×{{ result.explanation.multiplier }})</p>
+            </div>
+        </div>
+
+        <!-- Cost Optimization -->
+        <div class="analysis-card">
+            <h3>💰 Cost Analysis & Savings</h3>
+            <canvas id="costChart"></canvas>
+            <div class="optimization-details">
+                <div class="detail-row">
+                    <span>Current Cost:</span>
+                    <strong>₹{{ result.cost_optimization.current_cost }}</strong>
+                </div>
+                <div class="detail-row success">
+                    <span>After Optimization:</span>
+                    <strong>₹{{ result.cost_optimization.optimized_cost }}</strong>
+                </div>
+                <div class="detail-row primary">
+                    <span>Annual Savings:</span>
+                    <strong>₹{{ result.cost_optimization.savings * 12 }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Payback Period:</span>
+                    <strong>{{ result.cost_optimization.payback_period }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sustainability Metrics -->
+        <div class="analysis-card sustainability">
+            <h3>🌱 Sustainability Analysis</h3>
+            <div class="sustainability-score">
+                <div class="score-circle {{ result.sustainability.grade }}">
+                    <span class="score-value">{{ result.sustainability.score }}</span>
+                    <span class="score-grade">Grade {{ result.sustainability.grade }}</span>
+                </div>
+            </div>
+            <div class="sustainability-breakdown">
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Energy Efficiency</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ result.sustainability.efficiency_score }}%"></div>
+                    </div>
+                    <span class="breakdown-value">{{ result.sustainability.efficiency_score }}%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Renewable Bonus</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ result.sustainability.renewable_bonus }}%"></div>
+                    </div>
+                    <span class="breakdown-value">+{{ result.sustainability.renewable_bonus }}%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Carbon Impact</span>
+                    <div class="progress-bar danger">
+                        <div class="progress-fill" style="width: {{ result.sustainability.carbon_impact }}%"></div>
+                    </div>
+                    <span class="breakdown-value">-{{ result.sustainability.carbon_impact }}%</span>
+                </div>
+            </div>
+            <div class="recommendations">
+                <h4>📋 Recommendations:</h4>
+                <ul>
+                    {% for rec in result.sustainability.recommendations %}
+                    <li>{{ rec }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Renewable Energy Potential -->
+        <div class="analysis-card renewable">
+            <h3>☀️ Solar Energy Potential</h3>
+            <div class="renewable-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <strong>{{ result.renewable_potential.solar.capacity_kwp }} kWp</strong>
+                        <span>Recommended Capacity</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <strong>{{ result.renewable_potential.solar.potential_percent }}%</strong>
+                        <span>Solar Potential</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <strong>₹{{ result.renewable_potential.solar.investment_required }}</strong>
+                        <span>Investment Required</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🔋</div>
+                    <div class="stat-content">
+                        <strong>{{ result.renewable_potential.solar.monthly_generation }} kWh</strong>
+                        <span>Monthly Generation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-roi">
+                <h4>💡 Solar ROI Analysis:</h4>
+                <p>With solar panels, you could generate <strong>{{ result.renewable_potential.solar.potential_percent }}%</strong> of your energy needs.</p>
+                <p>Estimated payback period: <strong>5-7 years</strong></p>
+                <p>25-year savings: <strong>₹{{ (result.cost_optimization.current_cost * 0.8 * 12 * 25) | round(0) }}</strong></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Explainable AI Section -->
+    <div class="explainable-ai">
+        <h3>🧠 Explainable AI - Decision Logic</h3>
+        <div class="ai-explanation-grid">
+            <div class="explanation-card">
+                <div class="explain-icon">🌡️</div>
+                <div class="explain-content">
+                    <h4>Climate Impact</h4>
+                    <p>{{ result.explanation.climate_reason }}</p>
+                    <span class="explain-value">Multiplier: ×{{ result.explanation.multiplier }}</span>
+                </div>
+            </div>
+            <div class="explanation-card">
+                <div class="explain-icon">📐</div>
+                <div class="explain-content">
+                    <h4>Calculation Method</h4>
+                    <p>{{ result.explanation.formula }}</p>
+                    <span class="explain-value">Efficiency: {{ result.explanation.efficiency_rating }}%</span>
+                </div>
+            </div>
+            <div class="explanation-card">
+                <div class="explain-icon">🎯</div>
+                <div class="explain-content">
+                    <h4>Top Energy Consumer</h4>
+                    <p>{{ result.explanation.top_appliance | replace("_"," ") | capitalize }}</p>
+                    <span class="explain-value">Smart Devices: {{ result.explanation.smart_enabled }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Appliance Table -->
+    <div class="appliance-table-section">
+        <h3>📋 Detailed Energy Breakdown</h3>
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Appliance</th>
+                    <th>Energy (kWh)</th>
+                    <th>Cost (₹)</th>
+                    <th>CO₂ (kg)</th>
+                    <th>% of Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appliance, energy in result.appliance_energy.items() %}
+                <tr>
+                    <td>{{ appliance | replace("_"," ") | capitalize }}</td>
+                    <td>{{ energy }}</td>
+                    <td>₹{{ (energy * 7) | round(2) }}</td>
+                    <td>{{ (energy * 0.82) | round(2) }}</td>
+                    <td>{{ ((energy / result.total_energy) * 100) | round(1) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <a href="/dashboard" class="btn-primary">🔄 New Prediction</a>
+        <a href="/blockchain-trading" class="btn-secondary">⛓️ Trade Energy</a>
+        <a href="/sustainability-dashboard" class="btn-success">📊 Full Dashboard</a>
+        <button onclick="downloadReport()" class="btn-info">📥 Download PDF Report</button>
+    </div>
+
+</div>
+
+<!-- Enhanced Chatbot -->
+<div id="chatbot" class="chatbot-enhanced">
+    <div class="chatbot-header">
+        <span>🤖 Energy Advisor</span>
+        <button onclick="toggleChatbot()" class="chatbot-toggle">−</button>
+    </div>
+    <div class="chatbot-body" id="chatbot-body">
+        <div class="bot-message">
+            <strong>AI:</strong> I've analyzed your energy consumption. Would you like tips on:
+            <ul>
+                <li>💡 Reducing peak consumption</li>
+                <li>☀️ Solar panel installation</li>
+                <li>🔌 Smart device optimization</li>
+                <li>⛓️ P2P energy trading</li>
+            </ul>
+        </div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Ask for optimization tips...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+// Appliance Pie Chart
+const applianceData = {{ result.appliance_energy | tojson }};
+new Chart(document.getElementById("applianceChart"), {
+    type: "doughnut",
+    data: {
+        labels: Object.keys(applianceData).map(k => k.replace(/_/g, ' ').toUpperCase()),
+        datasets: [{
+            data: Object.values(applianceData),
+            backgroundColor: [
+                "#00b4ff", "#007bff", "#6f42c1", "#20c997",
+                "#ffc107", "#dc3545", "#ff9f43", "#48dbfb",
+                "#5f27cd", "#00d2d3", "#ee5a6f", "#341f97"
+            ],
+            borderWidth: 3,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    padding: 15,
+                    font: { size: 12 }
+                }
+            }
+        }
+    }
+});
+
+// Cost Optimization Chart
+new Chart(document.getElementById("costChart"), {
+    type: "bar",
+    data: {
+        labels: ["Current Cost", "Optimized", "Savings"],
+        datasets: [{
+            label: "Amount (₹)",
+            data: [
+                {{ result.cost_optimization.current_cost }},
+                {{ result.cost_optimization.optimized_cost }},
+                {{ result.cost_optimization.savings }}
+            ],
+            backgroundColor: ["#dc3545", "#20c997", "#ffc107"],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+
+// Chatbot Functions
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addChatMessage(msg, 'user');
+    input.value = '';
+
+    fetch('/chatbot', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        addChatMessage(data.reply, 'bot');
+    });
+}
+
+function addChatMessage(msg, type) {
+    const body = document.getElementById('chatbot-body');
+    const div = document.createElement('div');
+    div.className = type + '-message';
+    div.innerHTML = '<strong>' + (type === 'user' ? 'You' : 'AI') + ':</strong> ' + msg;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+}
+
+function toggleChatbot() {
+    document.getElementById('chatbot').classList.toggle('minimized');
+}
+
+function downloadReport() {
+    alert('📥 Generating PDF report with blockchain verification...\n\nFeature coming soon!');
+}
+
+// Page Load Animation
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('page-loaded');
+});
+</script>
+
+</body>
+</html>

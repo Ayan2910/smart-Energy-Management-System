@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="top-nav">
+    <div class="nav-left">
+        <h1>🌱 ESG & Sustainability Dashboard</h1>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-link">🏠 Dashboard</a>
+        <a href="/logout" class="nav-link">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="sustainability-container">
+
+    <!-- Overall ESG Score -->
+    <div class="esg-overview">
+        <h2>Overall Sustainability Score</h2>
+        <div class="esg-score-display">
+            <div class="score-circle-large A+">
+                <span class="score-value">85.2</span>
+                <span class="score-grade">Grade A+</span>
+            </div>
+            <div class="esg-breakdown">
+                <div class="esg-pillar">
+                    <h4>🌍 Environmental</h4>
+                    <div class="pillar-score">88</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 88%"></div></div>
+                </div>
+                <div class="esg-pillar">
+                    <h4>👥 Social</h4>
+                    <div class="pillar-score">82</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div>
+                </div>
+                <div class="esg-pillar">
+                    <h4>⚖️ Governance</h4>
+                    <div class="pillar-score">85</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics Grid -->
+    <div class="sustainability-metrics">
+        <div class="metric-card">
+            <div class="metric-icon">⚡</div>
+            <div class="metric-details">
+                <h4>Energy Efficiency</h4>
+                <p class="metric-big">92.5%</p>
+                <p class="metric-trend up">+5.2% from last month</p>
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="metric-icon">🌱</div>
+            <div class="metric-details">
+                <h4>Carbon Footprint</h4>
+                <p class="metric-big">1,245 kg CO₂</p>
+                <p class="metric-trend down">-12% from last month</p>
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="metric-icon">☀️</div>
+            <div class="metric-details">
+                <h4>Renewable Energy %</h4>
+                <p class="metric-big">35%</p>
+                <p class="metric-trend up">+8% from last month</p>
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <div class="metric-icon">💰</div>
+            <div class="metric-details">
+                <h4>Cost Savings (YTD)</h4>
+                <p class="metric-big">₹48,250</p>
+                <p class="metric-trend up">+15% efficiency gain</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>📈 Energy Consumption Trend (6 Months)</h3>
+            <canvas id="consumptionTrend"></canvas>
+        </div>
+        
+        <div class="chart-card">
+            <h3>🌍 Carbon Emissions Reduction</h3>
+            <canvas id="carbonReduction"></canvas>
+        </div>
+        
+        <div class="chart-card">
+            <h3>☀️ Renewable vs Grid Energy</h3>
+            <canvas id="energyMix"></canvas>
+        </div>
+        
+        <div class="chart-card">
+            <h3>💰 Cost Optimization Journey</h3>
+            <canvas id="costOptimization"></canvas>
+        </div>
+    </div>
+
+    <!-- Achievements & Badges -->
+    <div class="achievements-section">
+        <h3>🏆 Sustainability Achievements</h3>
+        <div class="achievements-grid">
+            <div class="achievement-badge earned">
+                <div class="badge-icon">🌟</div>
+                <h4>Energy Star</h4>
+                <p>Reduced consumption by 20%</p>
+            </div>
+            <div class="achievement-badge earned">
+                <div class="badge-icon">🌱</div>
+                <h4>Green Champion</h4>
+                <p>50% renewable energy achieved</p>
+            </div>
+            <div class="achievement-badge earned">
+                <div class="badge-icon">⚡</div>
+                <h4>Smart Grid Hero</h4>
+                <p>IoT optimization active</p>
+            </div>
+            <div class="achievement-badge locked">
+                <div class="badge-icon">🏅</div>
+                <h4>Carbon Neutral</h4>
+                <p>Achieve net-zero emissions</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- UN SDG Goals -->
+    <div class="sdg-section">
+        <h3>🌍 UN Sustainable Development Goals Contribution</h3>
+        <div class="sdg-grid">
+            <div class="sdg-item">
+                <div class="sdg-icon">7️⃣</div>
+                <h4>SDG 7: Affordable Clean Energy</h4>
+                <div class="sdg-progress">
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                    <span>75% Contribution</span>
+                </div>
+            </div>
+            <div class="sdg-item">
+                <div class="sdg-icon">1️⃣3️⃣</div>
+                <h4>SDG 13: Climate Action</h4>
+                <div class="sdg-progress">
+                    <div class="progress-bar"><div class="progress-fill" style="width: 68%"></div></div>
+                    <span>68% Contribution</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="recommendations-panel">
+        <h3>💡 AI-Powered Recommendations</h3>
+        <div class="recommendation-list">
+            <div class="recommendation-item high">
+                <div class="rec-priority">HIGH</div>
+                <div class="rec-content">
+                    <h4>Install Solar Panels</h4>
+                    <p>You could save ₹42,000/year and reduce carbon by 2,400 kg CO₂</p>
+                    <button class="rec-action">Explore Options</button>
+                </div>
+            </div>
+            <div class="recommendation-item medium">
+                <div class="rec-priority">MEDIUM</div>
+                <div class="rec-content">
+                    <h4>Upgrade to Smart Thermostats</h4>
+                    <p>Potential savings: ₹8,500/year with 15% HVAC efficiency boost</p>
+                    <button class="rec-action">Learn More</button>
+                </div>
+            </div>
+            <div class="recommendation-item low">
+                <div class="rec-priority">LOW</div>
+                <div class="rec-content">
+                    <h4>Optimize Peak Hour Usage</h4>
+                    <p>Shift heavy loads to off-peak hours for 12% cost reduction</p>
+                    <button class="rec-action">View Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Energy Consumption Trend
+new Chart(document.getElementById('consumptionTrend'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Consumption (kWh)',
+            data: [850, 820, 780, 750, 720, 680],
+            borderColor: '#00b4ff',
+            backgroundColor: 'rgba(0, 180, 255, 0.1)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// Carbon Reduction
+new Chart(document.getElementById('carbonReduction'), {
+    type: 'bar',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Carbon (kg CO₂)',
+            data: [1680, 1590, 1450, 1380, 1290, 1245],
+            backgroundColor: ['#dc3545', '#e74c3c', '#f39c12', '#f1c40f', '#2ecc71', '#27ae60']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// Energy Mix
+new Chart(document.getElementById('energyMix'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Solar', 'Grid', 'Wind', 'Battery'],
+        datasets: [{
+            data: [35, 50, 10, 5],
+            backgroundColor: ['#ffc107', '#007bff', '#20c997', '#6f42c1']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// Cost Optimization
+new Chart(document.getElementById('costOptimization'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+            {
+                label: 'Before Optimization',
+                data: [8500, 8200, 8000, 7800, 7600, 7400],
+                borderColor: '#dc3545',
+                borderDash: [5, 5]
+            },
+            {
+                label: 'After Optimization',
+                data: [8500, 7800, 7200, 6800, 6400, 6000],
+                borderColor: '#20c997'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+</body>
+</html>
